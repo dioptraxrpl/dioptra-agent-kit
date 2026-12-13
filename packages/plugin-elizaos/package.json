@@ -4,6 +4,8 @@
   "description": "ElizaOS plugin: check any XRPL token with Dioptra before trading or opening a trust line (x402, paid in RLUSD; free daily sample without a wallet).",
   "keywords": [
     "elizaos",
+    "eliza",
+    "plugin",
     "elizaos-plugin",
     "xrpl",
     "x402",
