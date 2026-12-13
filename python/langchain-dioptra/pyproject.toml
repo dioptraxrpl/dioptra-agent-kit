@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "langchain-dioptra"
+version = "0.1.0"
+description = "LangChain / LangGraph tools for Dioptra: check any XRPL token before trading it (x402, paid in RLUSD; free daily sample without a wallet)."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Dioptra (Deer Creek Enterprises LLC)", email = "info@dioptraxrpl.com" }]
+requires-python = ">=3.10"
+dependencies = ["dioptra-xrpl>=0.1.0", "langchain-core>=0.3,<2"]
+keywords = ["langchain", "langgraph", "tools", "xrpl", "x402", "rlusd", "token-risk", "dioptra"]
+classifiers = ["License :: OSI Approved :: MIT License", "Programming Language :: Python :: 3"]
+
+[project.optional-dependencies]
+pay = ["dioptra-xrpl[pay]>=0.1.0"]
+test = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://dioptraxrpl.com"
+Source = "https://github.com/dioptraxrpl/dioptra-agent-kit"
+
+[tool.setuptools.packages.find]
+where = ["src"]

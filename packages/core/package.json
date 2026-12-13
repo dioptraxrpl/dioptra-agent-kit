@@ -1,0 +1,56 @@
+{
+  "name": "@dioptraxrpl/core",
+  "version": "0.1.0",
+  "description": "Client for the Dioptra XRPL token risk API: x402 pay-per-call in RLUSD, free daily sample, and a checkTokenBeforeTrade guard for AI agents.",
+  "keywords": [
+    "xrpl",
+    "xrp",
+    "x402",
+    "rlusd",
+    "ai-agents",
+    "token-risk",
+    "rug-check",
+    "dioptra"
+  ],
+  "license": "MIT",
+  "author": "Dioptra (Deer Creek Enterprises LLC) <info@dioptraxrpl.com>",
+  "homepage": "https://dioptraxrpl.com",
+  "bugs": {
+    "url": "https://github.com/dioptraxrpl/dioptra-agent-kit/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dioptraxrpl/dioptra-agent-kit.git",
+    "directory": "packages/core"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "x402-xrpl": "^0.3.4",
+    "xrpl": "^4.5.0"
+  }
+}

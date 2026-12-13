@@ -1,0 +1,63 @@
+{
+  "name": "@dioptraxrpl/ai-sdk",
+  "version": "0.1.0",
+  "description": "Vercel AI SDK tools for Dioptra: let any model check an XRPL token before it trades (x402, paid in RLUSD; free daily sample without a wallet).",
+  "keywords": [
+    "ai-sdk",
+    "vercel-ai",
+    "tools",
+    "xrpl",
+    "x402",
+    "rlusd",
+    "token-risk",
+    "dioptra"
+  ],
+  "license": "MIT",
+  "author": "Dioptra (Deer Creek Enterprises LLC) <info@dioptraxrpl.com>",
+  "homepage": "https://dioptraxrpl.com",
+  "bugs": {
+    "url": "https://github.com/dioptraxrpl/dioptra-agent-kit/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dioptraxrpl/dioptra-agent-kit.git",
+    "directory": "packages/ai-sdk"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@dioptraxrpl/core": "^0.1.0"
+  },
+  "peerDependencies": {
+    "ai": ">=5.0.0",
+    "zod": "^3.25.0 || ^4.0.0"
+  },
+  "devDependencies": {
+    "ai": "^5.0.0",
+    "zod": "^3.25.76"
+  }
+}

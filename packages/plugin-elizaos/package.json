@@ -1,0 +1,92 @@
+{
+  "name": "@dioptraxrpl/plugin-dioptra",
+  "version": "0.1.0",
+  "description": "ElizaOS plugin: check any XRPL token with Dioptra before trading or opening a trust line (x402, paid in RLUSD; free daily sample without a wallet).",
+  "keywords": [
+    "elizaos",
+    "elizaos-plugin",
+    "xrpl",
+    "x402",
+    "rlusd",
+    "token-risk",
+    "dioptra"
+  ],
+  "license": "MIT",
+  "author": "Dioptra (Deer Creek Enterprises LLC) <info@dioptraxrpl.com>",
+  "homepage": "https://dioptraxrpl.com",
+  "bugs": {
+    "url": "https://github.com/dioptraxrpl/dioptra-agent-kit/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dioptraxrpl/dioptra-agent-kit.git",
+    "directory": "packages/plugin-elizaos"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@dioptraxrpl/core": "^0.1.0",
+    "xrpl": "^4.5.0"
+  },
+  "peerDependencies": {
+    "@elizaos/core": ">=1.0.0"
+  },
+  "devDependencies": {
+    "@elizaos/core": "^1.6.0"
+  },
+  "agentConfig": {
+    "pluginType": "elizaos:plugin:1.0.0",
+    "pluginParameters": {
+      "DIOPTRA_WALLET_SEED": {
+        "type": "string",
+        "description": "Optional. Seed of a dedicated XRPL wallet holding a little RLUSD, used to pay for reports. Without it the plugin uses the free daily sample.",
+        "required": false,
+        "sensitive": true
+      },
+      "DIOPTRA_NETWORK": {
+        "type": "string",
+        "description": "xrpl:0 (mainnet, default) or xrpl:1 (testnet).",
+        "required": false
+      },
+      "DIOPTRA_MAX_RISK_INDEX": {
+        "type": "number",
+        "description": "Block tokens whose risk index is above this (default 59).",
+        "required": false
+      },
+      "DIOPTRA_MAX_PAYMENT_RLUSD": {
+        "type": "number",
+        "description": "Largest single payment allowed (default 0.02).",
+        "required": false
+      },
+      "DIOPTRA_SESSION_BUDGET_RLUSD": {
+        "type": "number",
+        "description": "Total RLUSD the agent may spend on Dioptra per process (default 1).",
+        "required": false
+      }
+    }
+  }
+}

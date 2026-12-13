@@ -1,0 +1,104 @@
+{
+ "asset": {
+  "currency": "CLW",
+  "currency_display": "CLW",
+  "issuer": "rJMVieixEPhcussDBHY7kpQhzSyNQx8ra3"
+ },
+ "reading": {
+  "risk_index": 69,
+  "risk_index_before_floors": 69.4,
+  "band": "high",
+  "confidence": "high",
+  "data_completeness_pct": 100.0,
+  "headline": "High concern (69 of 100). Largest contributors: exit capacity, LP lock, clawback power.",
+  "floors_applied": [],
+  "context": "launch_token",
+  "context_reason": "Issuer account is 0 days old."
+ },
+ "drivers": [
+  {
+   "check_id": "exit_capacity",
+   "points": 20.0,
+   "finding": "At the $1,000 reference size the modelled slippage is 99.1%."
+  },
+  {
+   "check_id": "lp_lock",
+   "points": 10.0,
+   "finding": "0% of LP tokens are locked; the largest unlocked LP holder has 100.0% and could withdraw that share of the pool."
+  },
+  {
+   "check_id": "clawback",
+   "points": 8.0,
+   "finding": "The issuer has enabled clawback, so it can take tokens back from holders. This setting can never be removed."
+  }
+ ],
+ "unknowns": [
+  {
+   "item": "multi_hop_routes",
+   "reason": "v1 reads direct XRP pairs only; paths through other tokens are not included, so capacity may be understated."
+  }
+ ],
+ "proof": {
+  "reading_id": "5f3bfaf4-174a-4fa0-84d4-4344b308036c",
+  "ledger_index": 394091,
+  "ledger_hash": "217F0ED07303FCEFB1BB9CF52402C56EF72152425621C4D596320F2146BC3FF1",
+  "as_of": "2026-12-11T06:33:53Z",
+  "data_hash": "17e9e1d667c58a7a38343bc375339170e3c9915368511cc648c57c29888d9945",
+  "signature": "LSYubEX817FY5v4x70Y3yX86lGsfFcBX4kUeQdLF1rr8vBuVgQrOFlHsHt9T6NAoKrpuYbw+9Lt35fHpewtEBA==",
+  "key_id": "dioptra-testnet-2026-1",
+  "sources": [
+   "account_info",
+   "account_tx",
+   "account_lines",
+   "gateway_balances",
+   "amm_info",
+   "book_offers"
+  ],
+  "signed_fields": "sha256(canonical JSON of the whole body without proof.data_hash and proof.signature)"
+ },
+ "meta": {
+  "api_version": "1",
+  "methodology_version": "0.1",
+  "age_seconds": 8.7,
+  "stale": false,
+  "cached": false,
+  "network": "xrpl:1",
+  "testnet": true,
+  "disclaimer": "Information only. Not investment, financial, legal or tax advice. See /v1/methodology."
+ },
+ "checks": [
+  {
+   "id": "clawback",
+   "label": "Clawback power",
+   "group": "issuer_controls",
+   "weight": 8,
+   "status": "evaluated",
+   "concern": 1.0,
+   "context_multiplier": 1.0,
+   "points": 8.0,
+   "finding": "The issuer has enabled clawback, so it can take tokens back from holders. This setting can never be removed.",
+   "evidence": {
+    "method": "account_info",
+    "lsfAllowTrustLineClawback": true
+   }
+  },
+  {
+   "id": "freeze",
+   "label": "Freeze power",
+   "group": "issuer_controls",
+   "weight": 8,
+   "status": "evaluated",
+   "concern": 0.6,
+   "context_multiplier": 1.0,
+   "points": 4.8,
+   "finding": "The issuer has not given up the freeze power and its keys are live, so it can freeze individual holders or all trading.",
+   "evidence": {
+    "method": "account_info",
+    "lsfGlobalFreeze": false,
+    "lsfNoFreeze": false,
+    "blackholed": false,
+    "frozen_trust_lines": 0
+   }
+  }
+ ]
+}

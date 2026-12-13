@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dioptra-xrpl"
+version = "0.1.0"
+description = "Client for the Dioptra XRPL token risk API: x402 pay-per-call in RLUSD, free daily sample, and a check_token_before_trade guard for AI agents."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Dioptra (Deer Creek Enterprises LLC)", email = "info@dioptraxrpl.com" }]
+requires-python = ">=3.10"
+dependencies = ["requests>=2.31"]
+keywords = ["xrpl", "xrp", "x402", "rlusd", "ai-agents", "token-risk", "dioptra"]
+classifiers = ["License :: OSI Approved :: MIT License", "Programming Language :: Python :: 3", "Topic :: Office/Business :: Financial"]
+
+[project.optional-dependencies]
+pay = ["x402-xrpl>=0.3.4,<0.4", "xrpl-py>=4.0"]
+test = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://dioptraxrpl.com"
+Source = "https://github.com/dioptraxrpl/dioptra-agent-kit"
+Documentation = "https://api.dioptraxrpl.com/llms.txt"
+
+[tool.setuptools.packages.find]
+where = ["src"]
